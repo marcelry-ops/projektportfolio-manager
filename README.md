@@ -59,3 +59,9 @@ Je Team und Kalendermonat:
 ## Datenschutz und Grenzen der MVP-Version
 
 Die Daten bleiben auf dem jeweiligen Browser/Gerät (`localStorage`) und sind **nicht** automatisch zwischen Nutzern synchronisiert. Browserdaten können gelöscht werden; regelmässig JSON exportieren. Es gibt noch keine Benutzerrollen, Authentifizierung, zentrale Datenspeicherung, Audit-Historie oder Mehrbenutzer-Kollisionskontrolle. Zur produktiven organisationsweiten Nutzung sollten Backend, Datenbank, Rechtekonzept, Sicherheitsprüfungen, Backups und Datenschutzabklärung ergänzt werden. Die beigelegten Beispieldaten lassen sich bearbeiten oder über einen Import ersetzen.
+
+## Projekt- und Teamerfassung (Version 1.1)
+
+Auf der **Übersicht** im Abschnitt **Neue Daten erfassen** direkt **Projekt erfassen**, **Team erfassen** oder **Ressource zuteilen** wählen. Alternativ links **Projekte**, **Teams & Betrieb** oder **Ressourcenplanung** öffnen. Die Formulare werden in einem Dialog angezeigt.
+
+Falls die Schaltflächen nicht reagieren: Sicherstellen, dass `index.html`, `app.js` und `styles.css` direkt im Hauptverzeichnis des GitHub-Repositorys liegen. Über Browser-Entwicklerwerkzeuge / Netzwerk kontrollieren, ob `app.js?v=1.1` erfolgreich geladen wird. Nach dem Hochladen GitHub Pages neu laden (Windows: Ctrl+F5, Mac: Cmd+Shift+R). Die Anzeige links unten muss **Version 1.1** lauten.
