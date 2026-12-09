@@ -4,3 +4,15 @@
 
 /* Version 2.4 – kompakte Gantt-Planung */
 .gantt-controls{display:flex;gap:14px;align-items:end;flex-wrap:wrap;background:#f7faf9;border:1px solid var(--line);border-radius:9px;padding:12px;margin-bottom:9px}.gantt-controls label{min-width:175px}.gantt-controls label:has(input[type=search]){flex:1;min-width:210px}.gantt-controls .check-line{display:flex;align-items:center;gap:8px;min-width:auto;padding-bottom:10px;white-space:nowrap}.gantt-controls .check-line input{width:auto}.gantt-count{font-size:11px;color:var(--muted);margin-left:auto;padding-bottom:10px}.gantt-legend{display:flex;gap:18px;flex-wrap:wrap;margin:9px 0 13px;color:var(--muted);font-size:11px}.gantt-compact{grid-template-columns:minmax(275px,320px) repeat(var(--months),minmax(64px,1fr));min-width:900px}.gantt-compact .tl-cell{min-height:43px;padding:5px 8px}.gantt-compact .tl-head{min-height:35px;padding:8px 3px}.gantt-compact .tl-label{font-size:11px;line-height:1.25}.gantt-compact .tl-label small{font-size:10px;margin-top:2px}.gantt-compact .gantt-timecell{padding:0}.gantt-slim{height:26px;margin:7px 0}.gantt-slim .gantt-range{height:19px;top:3px}.gantt-main{background:#005f93}.gantt-sub{background:#b6d223}.gantt-task{background:#e77a06}.gantt-team{background:#39b0a3}.gantt-compact .gantt-range.done{opacity:.65}.gantt-compact .gantt-kind-main{background:#f1f7fa}.gantt-compact .gantt-kind-sub{background:#f5f9e6;padding-left:25px}.gantt-compact .gantt-kind-task{background:#fff8ee}.gantt-compact .gantt-team{background:#f1fafa;padding-left:37px}.gantt-compact .gantt-label-sticky{position:sticky;left:0;z-index:2;overflow:hidden}.gantt-compact .tl-head.gantt-label-sticky{z-index:4;background:#eaf2f3}.gantt-label-line{display:flex;gap:2px;align-items:center;min-width:0}.gantt-fold{border:0;background:none;width:20px;flex:0 0 20px;color:var(--blue);font-weight:bold;padding:2px}.gantt-fold-placeholder{width:20px;flex:0 0 20px}.gantt-name{border:0;background:none;text-align:left;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:3px 0;font-size:11px;font-weight:750;color:var(--ink)}.gantt-name:hover{text-decoration:underline}
+
+/* Version 2.5 */
+.gantt-compact .gantt-range.gantt-main{background:#c7e0eb;border:1px solid #83b2c8}
+.gantt-compact .gantt-range.gantt-main .gantt-progress{background:#005f93;opacity:1}
+.gantt-compact .gantt-range.gantt-sub{background:#e6efab;border:1px solid #c0d864}
+.gantt-compact .gantt-range.gantt-sub .gantt-progress{background:#97ba06;opacity:1}
+.gantt-compact .gantt-range.gantt-task{background:#f9ddc1;border:1px solid #ecac70}
+.gantt-compact .gantt-range.gantt-task .gantt-progress{background:#e77a06;opacity:1}
+.gantt-compact .gantt-range.gantt-team{background:#39b0a3;opacity:.95;box-shadow:inset 0 0 0 1px white}
+.gantt-compact .gantt-range.gantt-team .gantt-progress{display:none}
+.gantt-compact .gantt-fold:hover{background:#d6ebef;border-radius:4px}
+.gantt-controls>button.secondary{font-size:11px;padding:9px 10px}
