@@ -84,3 +84,51 @@ dialog#modal{width:min(900px,calc(100% - 24px));max-height:94vh}
 #entity-form select[name="parent_id"]:disabled{background:#f0f3f3;color:#87979b;cursor:not-allowed;opacity:1}
 .modal-footer{margin-top:14px;padding-top:12px}
 @media(max-width:600px){dialog#modal{width:calc(100% - 12px);max-height:96vh}.modal-form{padding:13px}}
+
+
+/* Version 3.7 – kompakte Projekt-/Aufgabenübersicht */
+/* Mehr nutzbare Breite, kleinere Filter und dichtere Tabellenzeilen. */
+main{max-width:none;padding:22px 24px 44px}
+.page-head{margin-bottom:17px;gap:14px}
+.page-head h1{font-size:27px;margin-bottom:4px}
+.page-head .subtle{font-size:11px}
+#view-projects>.panel{padding:16px 18px}
+#view-projects .table-top{gap:8px;margin-bottom:11px;align-items:end}
+#view-projects .table-top>label{min-width:0;gap:4px;font-size:11px}
+#view-projects .table-top>label:first-child{width:min(200px,19vw)}
+#view-projects .table-top>label:nth-child(2){width:min(145px,14vw)}
+#view-projects .table-top input,#view-projects .table-top select{min-height:34px;height:34px;padding:6px 9px;font-size:11px;border-radius:7px}
+#view-projects .table-top .multi-status-filter{min-width:170px}
+#view-projects .table-top .filter-label{font-size:11px;margin-bottom:4px}
+#view-projects .table-top .multi-status-filter summary{min-height:34px;padding:7px 10px;font-size:11px}
+#view-projects .table-scroll{max-height:calc(100vh - 265px);overflow:auto;border-top:1px solid #eef2f3}
+#view-projects table{min-width:1080px;table-layout:fixed}
+#view-projects th{padding:8px 9px;font-size:9px;letter-spacing:.65px;line-height:1.2;white-space:nowrap}
+#view-projects td{padding:8px 9px;font-size:11px;line-height:1.25}
+#view-projects th:nth-child(1),#view-projects td:nth-child(1){width:100px}
+#view-projects th:nth-child(2),#view-projects td:nth-child(2){width:23%}
+#view-projects th:nth-child(3),#view-projects td:nth-child(3){width:78px}
+#view-projects th:nth-child(4),#view-projects td:nth-child(4){width:135px}
+#view-projects th:nth-child(5),#view-projects td:nth-child(5){width:105px}
+#view-projects th:nth-child(6),#view-projects td:nth-child(6){width:82px}
+#view-projects th:nth-child(7),#view-projects td:nth-child(7){width:112px}
+#view-projects th:nth-child(8),#view-projects td:nth-child(8){width:155px}
+#view-projects th:nth-child(9),#view-projects td:nth-child(9){width:160px}
+#view-projects td:nth-child(2)>strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#view-projects td:nth-child(2) .tiny{margin-top:2px;font-size:10px}
+#view-projects .pill{padding:3px 6px;font-size:10px;line-height:1.2}
+#view-projects .progress-track{height:6px;min-width:58px;margin-top:3px}
+#view-projects .icon-button{padding:4px 7px;font-size:10px;line-height:1.2;white-space:nowrap}
+#view-projects td:last-child .icon-button+ .icon-button{margin-left:3px}
+@media(max-width:1050px){
+ main{padding:18px 16px 36px}
+ #view-projects .table-scroll{max-height:none}
+ #view-projects .table-top>label:first-child{width:190px}
+ #view-projects .table-top>label:nth-child(2){width:130px}
+ #view-projects .table-top .multi-status-filter{min-width:160px}
+}
+@media(max-width:650px){
+ #view-projects>.panel{padding:12px}
+ #view-projects .table-top>label:first-child,#view-projects .table-top>label:nth-child(2){width:100%}
+ #view-projects .table-top .multi-status-filter{min-width:calc(50% - 5px);flex:1}
+}
