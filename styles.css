@@ -16,3 +16,9 @@
 .gantt-compact .gantt-range.gantt-team .gantt-progress{display:none}
 .gantt-compact .gantt-fold:hover{background:#d6ebef;border-radius:4px}
 .gantt-controls>button.secondary{font-size:11px;padding:9px 10px}
+
+/* Version 2.6 – einzelne Einsätze direkt am Projekt verwalten */
+.allocation-detail-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.allocation-row-actions{display:flex;gap:6px;flex-wrap:wrap}
+.allocation-row-actions button{padding:5px 9px;font-size:11px}
+.allocation-extra-actions{margin:12px 0 20px}
