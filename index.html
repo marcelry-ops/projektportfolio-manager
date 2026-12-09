@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Projektportfolio Manager 2.1</title><link rel="stylesheet" href="styles.css"></head>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Projektportfolio Manager 2.3</title><link rel="stylesheet" href="styles.css"></head>
 <body>
-<div class="shell"><aside class="sidebar"><div class="brand"><span class="brand-logo">P</span><div>Portfolio<span class="brand-accent">Manager</span><small>Version 2.2 · Zentral</small></div></div><nav aria-label="Navigation"><button class="nav active" data-view="overview">▦ <span>Übersicht</span></button><button class="nav" data-view="projects">▤ <span>Projekte/Aufgaben</span></button><button class="nav" data-view="teams">♧ <span>Teams</span></button><button class="nav" data-view="allocations">▥ <span>Zuteilungen</span></button><button class="nav" data-view="gantt">▰ <span>Gantt-Planung</span></button></nav><div class="sidebar-bottom"><p>Projektportfolio · Gemeinsame Datenbank</p><button class="ghost dark" id="logout">Abmelden</button></div></aside>
+<div class="shell"><aside class="sidebar"><div class="brand"><span class="brand-logo">P</span><div>Portfolio<span class="brand-accent">Manager</span><small>Version 2.3 · Zentral</small></div></div><nav aria-label="Navigation"><button class="nav active" data-view="overview">▦ <span>Übersicht</span></button><button class="nav" data-view="projects">▤ <span>Projekte/Aufgaben</span></button><button class="nav" data-view="teams">♧ <span>Teams</span></button><button class="nav" data-view="allocations">▥ <span>Zuteilungen</span></button><button class="nav" data-view="gantt">▰ <span>Gantt-Planung</span></button></nav><div class="sidebar-bottom"><p>Projektportfolio · Gemeinsame Datenbank</p><button class="ghost dark" id="logout">Abmelden</button></div></aside>
 <div class="content"><header class="top"><div class="breadcrumbs">CIS <span>/</span> <strong id="current-view">Übersicht</strong></div><div class="user-box"><span id="connection" class="connection">Nicht verbunden</span><span id="user-email"></span></div></header><main>
 <section id="setup" class="gate hidden"><div class="gate-card"><div class="eyebrow">ZENTRALE DATENBANK</div><h1>Supabase konfigurieren</h1><p>Für diese Anwendung werden eine Supabase-Projekt-URL und ein öffentlicher Publishable Key benötigt. Es werden keine Projekte im Browser gespeichert.</p><p>Trage die Werte in <code>config.js</code> ein und lade die Datei erneut auf GitHub hoch. Führe davor <code>database.sql</code> im Supabase SQL Editor aus.</p><p class="subtle">Niemals einen Secret Key oder Service-Role-Key in Dateien für GitHub Pages verwenden.</p></div></section>
 <section id="login" class="gate hidden">
@@ -16,6 +16,14 @@
 <button class="secondary" type="button" id="send-magic">Anmeldelink per E-Mail senden</button>
 <button class="linkbutton" type="button" id="send-recovery">Passwort vergessen? Neues Passwort anfordern</button>
 <p class="subtle">Benutzerkonten werden in Supabase verwaltet. Melde dich nach Möglichkeit nicht auf einem fremden oder öffentlich zugänglichen Computer dauerhaft an.</p>
+</form>
+<form class="gate-card hidden" id="request-reset-form">
+<div class="eyebrow">PASSWORT VERGESSEN</div><h1>Passwort zurücksetzen</h1>
+<p>Gib die E-Mail-Adresse deines Supabase-Benutzerkontos ein. Du erhältst einen Link, mit dem du ein neues Passwort festlegen kannst.</p>
+<div id="reset-request-feedback" class="message hidden" role="status" aria-live="polite"></div>
+<label>E-Mail-Adresse<input type="email" id="reset-email" required autocomplete="email" placeholder="deine@email.ch"></label>
+<button class="primary" type="submit" id="reset-request-submit">Link zum Zurücksetzen senden</button>
+<button class="secondary" type="button" id="reset-back">Zurück zur Anmeldung</button>
 </form>
 <form class="gate-card hidden" id="recovery-form">
 <div class="eyebrow">PASSWORT ZURÜCKSETZEN</div><h1>Neues Passwort festlegen</h1>
