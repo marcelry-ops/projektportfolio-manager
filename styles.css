@@ -71,3 +71,16 @@
 /* Version 3.5 – Formelhinweis und vollständiger Gantt-JPG-Export */
 .load-formula{font-size:10px;line-height:1.35;margin-top:3px;color:#738991;font-weight:400}
 #gantt-export-jpg{white-space:nowrap}
+
+
+/* Version 3.6 – kompakteres Projektformular und berechneter Hauptprojekt-Fortschritt */
+dialog#modal{width:min(900px,calc(100% - 24px));max-height:94vh}
+.modal-form{padding:18px 22px}
+.modal-header{padding-bottom:10px;margin-bottom:13px}
+.fields{gap:9px 12px}
+.fields textarea{min-height:56px;max-height:100px;padding:8px 10px;line-height:1.35}
+.fields input,.fields select{padding:8px 10px;min-height:38px}
+.derived-progress-note{background:#f2f7f4;border-left:3px solid var(--green);padding:7px 10px;border-radius:4px}
+#entity-form select[name="parent_id"]:disabled{background:#f0f3f3;color:#87979b;cursor:not-allowed;opacity:1}
+.modal-footer{margin-top:14px;padding-top:12px}
+@media(max-width:600px){dialog#modal{width:calc(100% - 12px);max-height:96vh}.modal-form{padding:13px}}
