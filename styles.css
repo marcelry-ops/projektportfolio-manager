@@ -22,3 +22,32 @@
 .allocation-row-actions{display:flex;gap:6px;flex-wrap:wrap}
 .allocation-row-actions button{padding:5px 9px;font-size:11px}
 .allocation-extra-actions{margin:12px 0 20px}
+
+/* 2.9: Durchgehende Team-Zeitachse und hierarchische Einsatz-Details */
+.load-continuous{display:grid;grid-template-columns:minmax(230px,290px) minmax(720px,1fr);min-width:990px;border:1px solid var(--line);border-radius:9px;overflow:hidden;font-size:12px}
+.load-label{min-width:0;padding:10px 13px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);background:#fff}
+.load-header,.load-month-header{background:#edf3f4;min-height:42px;font-weight:750;text-align:center}
+.load-month-header{display:grid;grid-template-columns:repeat(var(--months),minmax(0,1fr));align-items:stretch}
+.load-month-header span{display:grid;place-items:center;border-left:1px solid #d8e4e6;font-size:11px;padding:7px 2px}
+.load-month-header span:first-child{border-left:0}
+.load-track{position:relative;min-width:0;background-image:linear-gradient(to right,#dce6e8 1px,transparent 1px);background-size:calc(100% / var(--months)) 100%;border-bottom:1px solid var(--line)}
+.load-main-track{display:flex;min-height:67px;align-items:center;isolation:isolate}
+.load-team{display:flex;align-items:center;gap:9px;min-height:67px;background:#f8fbfd}
+.load-team strong{font-size:13px}.load-team small,.load-detail small{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:4px}
+.load-fold{background:#e8f2f5;color:#005f93;border:1px solid #d0e0e4;border-radius:5px;width:27px;height:27px;flex:none;font-size:18px;display:grid;place-items:center;padding:0;line-height:1}
+.load-fold:focus-visible{outline:3px solid #005f93;outline-offset:2px}
+.load-month{position:relative;flex:1 1 0;min-width:0;height:50px;border-right:1px solid #d9e5e7;display:flex;align-items:flex-start;padding-top:7px}
+.load-month:last-child{border-right:0}
+.load-month-fill{display:flex;position:relative;width:100%;height:22px;background:#e7eef0;overflow:hidden}
+.load-ops{background:#61b2e0;height:100%;display:block;flex:none}
+.load-allocated{background:#b6d223;height:100%;display:block;flex:none}
+.load-over{position:absolute;top:7px;left:0;right:0;height:4px;background:#c51a1c;z-index:2}
+.load-pct{position:absolute;bottom:0;left:0;right:0;font-size:10px;color:#607a82;text-align:center}
+.load-detail{min-height:40px;display:flex;align-items:center;gap:9px;background:#fff;font-size:11px;padding-left:30px}
+.load-detail.load-sub{padding-left:48px;background:#f8fbf2}
+.load-detail-kind{font-size:9px;color:#536d78;background:#eaf1f4;border-radius:4px;padding:2px 5px;white-space:nowrap}
+.load-detail-track{min-height:40px;background-color:#fcfdfd}
+.load-assignment{position:absolute;height:18px;border-radius:3px;background:#39b0a3;border:1px solid #22847a;min-width:3px;max-height:18px}
+.load-assignment-done{background:#9baeb2;border-color:#84999e}
+.load-no-teams{grid-column:1/-1;padding:20px;text-align:center;color:var(--muted)}
+.load-continuous .load-label:last-of-type,.load-continuous .load-track:last-child{border-bottom:0}
