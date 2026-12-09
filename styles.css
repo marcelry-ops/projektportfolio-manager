@@ -67,3 +67,7 @@
 
 /* Version 3.4 – kompakter Zeitraum und zusätzliche Filter */
 .date-range{white-space:nowrap;display:inline-block;font-variant-numeric:tabular-nums}.table-top{align-items:end}.table-top .multi-status-filter{min-width:185px}
+
+/* Version 3.5 – Formelhinweis und vollständiger Gantt-JPG-Export */
+.load-formula{font-size:10px;line-height:1.35;margin-top:3px;color:#738991;font-weight:400}
+#gantt-export-jpg{white-space:nowrap}
