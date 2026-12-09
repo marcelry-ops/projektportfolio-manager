@@ -132,3 +132,21 @@ main{max-width:none;padding:22px 24px 44px}
  #view-projects .table-top>label:first-child,#view-projects .table-top>label:nth-child(2){width:100%}
  #view-projects .table-top .multi-status-filter{min-width:calc(50% - 5px);flex:1}
 }
+
+/* Version 3.8 – Status und Priorität direkt in der Projektliste ändern */
+#view-projects .project-inline-select{
+  width:100%;min-width:0;max-width:112px;height:29px;min-height:29px;
+  padding:4px 22px 4px 7px;border:1px solid #d8e3e4;border-radius:6px;
+  font-size:10px;font-weight:750;line-height:1.15;background-color:#f7faf9;
+  color:var(--ink);cursor:pointer;white-space:nowrap;
+}
+#view-projects .project-inline-select.status-select{max-width:112px}
+#view-projects .project-inline-select.priority-select{max-width:82px;text-transform:lowercase}
+#view-projects .project-inline-select.is-done{background:#e8f6ed;color:#267848;border-color:#d5eadb}
+#view-projects .project-inline-select.is-paused{background:#fff8df;color:#906000;border-color:#f0e4b8}
+#view-projects .project-inline-select.is-high{background:#fff0d9;color:#a04b00;border-color:#f2dfc0}
+#view-projects .project-inline-select:hover{border-color:#8caeb5;background-color:#fff}
+#view-projects .project-inline-select:focus{outline:2px solid #61b2e0;outline-offset:1px}
+#view-projects .project-inline-select.inline-saving{opacity:.55;cursor:wait}
+#view-projects th:nth-child(5),#view-projects td:nth-child(5){width:118px}
+#view-projects th:nth-child(6),#view-projects td:nth-child(6){width:92px}
