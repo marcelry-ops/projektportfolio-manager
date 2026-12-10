@@ -176,3 +176,12 @@ main{max-width:none;padding:22px 24px 44px}
 .gantt-bar-value.on-progress{color:#fff!important;text-shadow:0 1px 2px #002634,0 0 2px #002634}
 @media(max-width:850px){.portfolio-stat-groups{grid-template-columns:1fr;gap:9px}}
 @media(max-width:650px){#kpis.stats{grid-template-columns:1fr}.portfolio-stat-groups{grid-template-columns:1fr 1fr}}
+
+
+/* Version 3.11 – Textstil in Inline-Feldern angleichen und sichere Projektlöschung */
+#view-projects .project-inline-select{font-family:inherit;font-size:inherit;font-weight:inherit;line-height:inherit;}
+#view-projects .project-inline-select.priority-select{font-size:inherit;font-weight:inherit;}
+.project-row-actions{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;white-space:nowrap}
+.project-row-actions .project-delete-button{font:inherit;font-size:12px;padding:6px 9px;color:#a32929;border-color:#e7c9c9;background:#fff}
+.project-row-actions .project-delete-button:hover{background:#fff0f0;border-color:#c51a1c}
+@media(max-width:1100px){.project-row-actions{flex-wrap:wrap}}
