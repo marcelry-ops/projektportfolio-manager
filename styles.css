@@ -240,3 +240,26 @@ main{max-width:none;padding:22px 24px 44px}
 #view-projects .project-inline-select:hover{filter:brightness(.985);border-color:#91adb5}
 #view-projects .project-inline-select:focus{outline:2px solid #61b2e0;outline-offset:1px}
 @media(max-width:900px){#view-projects th,#view-projects td{padding:7px 8px}#view-projects .project-inline-select.status-select{width:136px;min-width:136px;max-width:136px}#view-projects .project-inline-select.priority-select{width:106px;min-width:106px;max-width:106px}}
+
+
+/* Version 3.14 – kompakte Inline-Auswahlfelder in der Projektliste */
+#view-projects .project-inline-select{
+  height:28px;
+  min-height:28px;
+  padding:3px 24px 3px 8px;
+  border-radius:6px;
+  font-size:12px;
+  line-height:1.15;
+}
+#view-projects .project-inline-select.status-select{
+  width:144px;min-width:144px;max-width:144px;
+}
+#view-projects .project-inline-select.priority-select{
+  width:112px;min-width:112px;max-width:112px;
+}
+#view-projects th,#view-projects td{padding-top:6px;padding-bottom:6px}
+@media(max-width:900px){
+  #view-projects .project-inline-select{height:28px;min-height:28px}
+  #view-projects .project-inline-select.status-select{width:136px;min-width:136px;max-width:136px}
+  #view-projects .project-inline-select.priority-select{width:106px;min-width:106px;max-width:106px}
+}
