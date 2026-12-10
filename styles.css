@@ -340,3 +340,23 @@ main{max-width:none;padding:22px 24px 44px}
 .current-load-pie-legend .dot.free{background:#eaf0f1}
 .current-load-pie-foot{margin-top:7px}
 @media(max-width:600px){.current-load-header{align-items:flex-start;flex-direction:column}.load-view-toggle{align-self:flex-start}.current-load-pie-wrap{gap:10px}.current-load-donut{width:76px;height:76px;flex-basis:76px}}
+
+/* Version 3.19 – kompakte Zuteilungstabelle */
+#view-allocations>.panel{padding:16px 18px}
+#view-allocations .panel-header{align-items:flex-start;margin-bottom:10px;gap:10px}
+#view-allocations .panel-header .subtle{font-size:11px;line-height:1.35;max-width:calc(100% - 210px)}
+#view-allocations .panel-header .primary{padding:7px 11px;font-size:12px;min-height:32px}
+#view-allocations table{min-width:980px;table-layout:fixed}
+#view-allocations th{padding:7px 8px;font-size:9px;line-height:1.15}
+#view-allocations td{padding:7px 8px;font-size:11px;line-height:1.2}
+#view-allocations th:nth-child(1),#view-allocations td:nth-child(1){width:22%}
+#view-allocations th:nth-child(2),#view-allocations td:nth-child(2){width:16%}
+#view-allocations th:nth-child(3),#view-allocations td:nth-child(3),#view-allocations th:nth-child(4),#view-allocations td:nth-child(4){width:8%;white-space:nowrap}
+#view-allocations th:nth-child(5),#view-allocations td:nth-child(5){width:19%}
+#view-allocations th:nth-child(6),#view-allocations td:nth-child(6){width:10%}
+#view-allocations th:nth-child(7),#view-allocations td:nth-child(7){width:17%}
+#view-allocations td.actions{display:flex;align-items:center;gap:4px;white-space:nowrap}
+#view-allocations td.actions button{min-height:27px;height:27px;padding:3px 7px;font-size:10px;line-height:1.1;border-radius:6px;white-space:nowrap}
+#view-allocations td.actions .secondary{padding-inline:7px}
+#view-allocations .pill{padding:3px 6px;font-size:10px}
+@media(max-width:1100px){#view-allocations>.panel{padding:13px}#view-allocations .panel-header{flex-direction:column}#view-allocations .panel-header .subtle{max-width:none}}
