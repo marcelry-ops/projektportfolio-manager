@@ -185,3 +185,35 @@ main{max-width:none;padding:22px 24px 44px}
 .project-row-actions .project-delete-button{font:inherit;font-size:12px;padding:6px 9px;color:#a32929;border-color:#e7c9c9;background:#fff}
 .project-row-actions .project-delete-button:hover{background:#fff0f0;border-color:#c51a1c}
 @media(max-width:1100px){.project-row-actions{flex-wrap:wrap}}
+
+
+/* Version 3.12 – Gantt-Steuerung an die blaue Markierung verschoben;
+   dichtere Monatsachse und kompaktere Projekt-/Aufgabenzeilen. */
+#view-gantt>.panel{padding:18px}
+#view-gantt .panel-header{margin-bottom:10px}
+#view-gantt .gantt-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;padding:10px 12px;align-items:stretch}
+#view-gantt .gantt-filter-row{display:flex;align-items:end;gap:10px;flex-wrap:wrap;min-width:0}
+#view-gantt .gantt-filter-row>label{min-width:170px}
+#view-gantt .gantt-filter-row>label:has(#gantt-search){flex:1 1 230px;min-width:210px}
+#view-gantt .gantt-filter-row .multi-status-filter{min-width:175px;flex:0 1 205px}
+#view-gantt .gantt-toolbar-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:2px}
+#view-gantt .gantt-range-controls{display:flex;align-items:end;gap:9px;flex:0 0 auto}
+#view-gantt .gantt-range-controls label{min-width:145px;width:155px;gap:4px}
+#view-gantt .gantt-range-controls label:last-child{min-width:82px;width:92px}
+#view-gantt .gantt-range-controls input,#view-gantt .gantt-range-controls select{min-height:34px;height:34px;padding:6px 9px;font-size:11px}
+#view-gantt .gantt-toolbar-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:1 1 760px;flex-wrap:wrap;min-width:0}
+#view-gantt .gantt-toolbar-actions .check-line{padding:0;min-height:32px;font-size:11px}
+#view-gantt .gantt-toolbar-actions>button{font-size:11px;padding:8px 10px}
+#view-gantt .gantt-toolbar-actions .gantt-count{padding:0;margin-left:auto}
+#view-gantt .gantt-compact{grid-template-columns:minmax(220px,260px) repeat(var(--months),minmax(42px,1fr));min-width:900px}
+#view-gantt .gantt-compact .tl-cell{min-height:34px;padding:3px 6px}
+#view-gantt .gantt-compact .tl-head{min-height:30px;padding:6px 2px;font-size:10px;white-space:nowrap}
+#view-gantt .gantt-compact .tl-label{font-size:10px;line-height:1.18}
+#view-gantt .gantt-compact .tl-label small{font-size:9px;margin-top:1px}
+#view-gantt .gantt-compact .gantt-name{font-size:10px;padding:1px 0;line-height:1.15}
+#view-gantt .gantt-compact .gantt-fold,#view-gantt .gantt-compact .gantt-fold-placeholder{width:16px;flex-basis:16px}
+#view-gantt .gantt-compact .gantt-slim{height:20px;margin:4px 0}
+#view-gantt .gantt-compact .gantt-slim .gantt-range{height:16px;top:2px}
+#view-gantt .gantt-legend{margin:7px 0 9px;font-size:10px}
+@media(max-width:900px){#view-gantt .gantt-toolbar-row{align-items:flex-start}#view-gantt .gantt-toolbar-actions{justify-content:flex-start;flex-basis:100%}}
+@media(max-width:620px){#view-gantt .gantt-range-controls{width:100%}#view-gantt .gantt-range-controls label:first-child{flex:1}#view-gantt .gantt-toolbar-actions{gap:6px}}
