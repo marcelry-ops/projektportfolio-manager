@@ -369,3 +369,7 @@ main{max-width:none;padding:22px 24px 44px}
 .allocation-project-separator{color:var(--muted);font-size:11px}
 .allocation-project-missing{color:var(--muted);font-style:italic}
 #view-allocations td:first-child{overflow-wrap:anywhere}
+
+/* Version 3.21: Export der gefilterten Projekt-/Aufgabenliste */
+#view-projects .projects-export-button{margin-left:auto;white-space:nowrap;height:34px;padding:6px 11px;font-size:11px;flex:0 0 auto}
+@media(max-width:900px){#view-projects .projects-export-button{margin-left:0}}
