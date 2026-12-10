@@ -263,3 +263,38 @@ main{max-width:none;padding:22px 24px 44px}
   #view-projects .project-inline-select.status-select{width:136px;min-width:136px;max-width:136px}
   #view-projects .project-inline-select.priority-select{width:106px;min-width:106px;max-width:106px}
 }
+
+
+/* Version 3.15 – Inline-Dropdowns nochmals deutlich flacher; Cache-unabhaengige, spezifische Regeln */
+#view-projects table tbody td select.project-inline-select {
+  box-sizing: border-box !important;
+  height: 23px !important;
+  min-height: 23px !important;
+  max-height: 23px !important;
+  padding: 0 20px 0 7px !important;
+  margin: 0 !important;
+  border-radius: 5px !important;
+  font-family: inherit !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  line-height: 21px !important;
+  vertical-align: middle !important;
+}
+#view-projects table tbody td select.project-inline-select.status-select {
+  width: 132px !important; min-width: 132px !important; max-width: 132px !important;
+}
+#view-projects table tbody td select.project-inline-select.priority-select {
+  width: 102px !important; min-width: 102px !important; max-width: 102px !important;
+}
+#view-projects table tbody td {
+  padding-top: 3px !important;
+  padding-bottom: 3px !important;
+}
+@media (max-width: 900px) {
+  #view-projects table tbody td select.project-inline-select.status-select {
+    width: 126px !important; min-width: 126px !important; max-width: 126px !important;
+  }
+  #view-projects table tbody td select.project-inline-select.priority-select {
+    width: 96px !important; min-width: 96px !important; max-width: 96px !important;
+  }
+}
