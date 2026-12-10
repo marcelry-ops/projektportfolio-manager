@@ -143,13 +143,15 @@ function renderProjects(){
  const ids=new Set(matches.map(p=>p.id));for(const p of matches)if(p.parent_id){const parent=project(p.parent_id);if(parent&&statuses.includes(parent.status))ids.add(p.parent_id)}
  const rows=projectOrder(state.projects.filter(p=>ids.has(p.id)));
  const statusesList=['Geplant','In Arbeit','Pausiert','Abgeschlossen'],prioritiesList=['niedrig','normal','hoch'];
+ const statusClass={Geplant:'status-geplant','In Arbeit':'status-in-arbeit',Pausiert:'status-pausiert',Abgeschlossen:'status-abgeschlossen'};
+ const priorityClass={niedrig:'priority-niedrig',normal:'priority-normal',hoch:'priority-hoch'};
  const options=(items,current)=>items.map(v=>`<option value="${esc(v)}" ${v===current?'selected':''}>${esc(v)}</option>`).join('');
  $('#project-rows').innerHTML=rows.map(p=>`<tr>
   <td><button type="button" class="project-number-link" data-edit-project="${p.id}" style="margin-left:${p.parent_id?'19px':'0'}" title="${esc(p.number)} öffnen">${p.parent_id?'↳ ':''}${esc(p.number)}</button></td>
-  <td><strong>${esc(p.name)}</strong>${p.parent_id?`<div class="tiny">Unterprojekt von ${esc(project(p.parent_id)?.number||'')}</div>`:''}${p.key_project?'<div class="tiny">★ Schlüsselprojekt</div>':''}</td>
+  <td class="project-name-cell"><strong>${esc(p.name)}</strong>${p.parent_id?`<div class="tiny project-parent-note">Unterprojekt von ${esc(project(p.parent_id)?.number||'')}</div>`:''}</td>
   <td>${esc(p.kind)}</td><td>${esc(p.leader_cis||'–')}</td>
-  <td><select class="project-inline-select status-select ${p.status==='Abgeschlossen'?'is-done':p.status==='Pausiert'?'is-paused':''}" data-project-id="${p.id}" data-inline-project-field="status" data-previous-value="${esc(p.status)}" aria-label="Status für ${esc(p.number)} ändern" title="Status direkt ändern">${options(statusesList,p.status)}</select></td>
-  <td><select class="project-inline-select priority-select ${p.priority==='hoch'?'is-high':''}" data-project-id="${p.id}" data-inline-project-field="priority" data-previous-value="${esc(p.priority)}" aria-label="Priorität für ${esc(p.number)} ändern" title="Priorität direkt ändern">${options(prioritiesList,p.priority)}</select></td>
+  <td><select class="project-inline-select status-select ${statusClass[p.status]||''}" data-project-id="${p.id}" data-inline-project-field="status" data-previous-value="${esc(p.status)}" aria-label="Status für ${esc(p.number)} ändern" title="Status direkt ändern">${options(statusesList,p.status)}</select></td>
+  <td><select class="project-inline-select priority-select ${priorityClass[p.priority]||''}" data-project-id="${p.id}" data-inline-project-field="priority" data-previous-value="${esc(p.priority)}" aria-label="Priorität für ${esc(p.number)} ändern" title="Priorität direkt ändern">${options(prioritiesList,p.priority)}</select></td>
   <td>${effectiveProgress(p)}%<div class="progress-track"><div class="progress-fill" style="width:${effectiveProgress(p)}%"></div></div></td>
   <td>${p.start_date&&p.end_date?`<span class="date-range">${fmtDate(p.start_date)} – ${fmtDate(p.end_date)}</span>`:'<span class="pill">Termin offen</span>'}</td>
   <td class="project-row-actions"><button class="icon-button" data-edit-project="${p.id}">Öffnen</button>${!p.parent_id&&p.kind==='Projekt'?`<button class="icon-button" data-new-subproject="${p.id}" title="Unterprojekt hinzufügen">+ Unterprojekt</button>`:''}<button type="button" class="danger icon-button project-delete-button" data-delete-project="${p.id}" title="${p.parent_id?'Unterprojekt':'Projekt/Aufgabe'} löschen">Löschen</button></td>

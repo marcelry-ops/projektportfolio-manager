@@ -217,3 +217,26 @@ main{max-width:none;padding:22px 24px 44px}
 #view-gantt .gantt-legend{margin:7px 0 9px;font-size:10px}
 @media(max-width:900px){#view-gantt .gantt-toolbar-row{align-items:flex-start}#view-gantt .gantt-toolbar-actions{justify-content:flex-start;flex-basis:100%}}
 @media(max-width:620px){#view-gantt .gantt-range-controls{width:100%}#view-gantt .gantt-range-controls label:first-child{flex:1}#view-gantt .gantt-toolbar-actions{gap:6px}}
+
+
+/* Version 3.13 – Projektliste: kompakte Zeilen, passende Inline-Feldbreiten und eindeutige Farben je Wert */
+#view-projects .table-scroll table{table-layout:auto}
+#view-projects th,#view-projects td{padding:8px 10px}
+#view-projects .project-name-cell{line-height:1.18}
+#view-projects .project-name-cell strong{display:inline-block;line-height:1.2}
+#view-projects .project-parent-note{font-size:10px;line-height:1.1;margin-top:2px}
+#view-projects th:nth-child(5),#view-projects td:nth-child(5){width:154px;min-width:154px}
+#view-projects th:nth-child(6),#view-projects td:nth-child(6){width:124px;min-width:124px}
+#view-projects .project-inline-select{height:36px;min-height:36px;padding:6px 26px 6px 9px;border-radius:7px;font-family:inherit;font-size:12px;font-weight:650;line-height:1.2}
+#view-projects .project-inline-select.status-select{width:144px;min-width:144px;max-width:144px}
+#view-projects .project-inline-select.priority-select{width:112px;min-width:112px;max-width:112px;text-transform:lowercase}
+#view-projects .project-inline-select.status-geplant{background:#edf1f4;color:#536777;border-color:#d9e1e6}
+#view-projects .project-inline-select.status-in-arbeit{background:#e6f3fa;color:#005f93;border-color:#c7e2ef}
+#view-projects .project-inline-select.status-pausiert{background:#fff4dc;color:#946000;border-color:#f1dfb3}
+#view-projects .project-inline-select.status-abgeschlossen{background:#e8f6ed;color:#267848;border-color:#cde8d7}
+#view-projects .project-inline-select.priority-hoch{background:#fff0e8;color:#b34a1c;border-color:#f1d2c2}
+#view-projects .project-inline-select.priority-normal{background:#eaf2fb;color:#285b91;border-color:#d1e0f1}
+#view-projects .project-inline-select.priority-niedrig{background:#edf6e9;color:#527a35;border-color:#d9e8cd}
+#view-projects .project-inline-select:hover{filter:brightness(.985);border-color:#91adb5}
+#view-projects .project-inline-select:focus{outline:2px solid #61b2e0;outline-offset:1px}
+@media(max-width:900px){#view-projects th,#view-projects td{padding:7px 8px}#view-projects .project-inline-select.status-select{width:136px;min-width:136px;max-width:136px}#view-projects .project-inline-select.priority-select{width:106px;min-width:106px;max-width:106px}}
