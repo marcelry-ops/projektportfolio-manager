@@ -4,7 +4,7 @@ const cfg=window.PORTFOLIO_CONFIG||{};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const xattr=esc;
-const state={db:null,user:null,projects:[],teams:[],allocations:[],comments:[],attachments:[],view:'overview',modal:null,loading:false,channel:null,ganttCollapsed:new Set(),loadExpanded:new Set(),ganttCollapseAll:false,loadChartMode:'bar'};
+const state={db:null,user:null,projects:[],teams:[],allocations:[],comments:[],attachments:[],view:'overview',modal:null,loading:false,channel:null,ganttCollapsed:new Set(),loadExpanded:new Set(),ganttCollapseAll:false,loadChartMode:'pie'};
 const request=async promise=>{const {data,error}=await promise;if(error)throw error;return data};
 const fmtDate=s=>s?new Intl.DateTimeFormat('de-CH',{day:'2-digit',month:'2-digit',year:'numeric'}).format(new Date(s+'T12:00:00')):'–';
 const dateIso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -58,7 +58,7 @@ const fail=e=>{console.error(e);message(e?.message||String(e),true);if(!state.us
 const show=id=>$(id).classList.remove('hidden'),hide=id=>$(id).classList.add('hidden');
 const configured=()=>/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(cfg.SUPABASE_URL||'')&&!!cfg.SUPABASE_PUBLISHABLE_KEY&&!cfg.SUPABASE_PUBLISHABLE_KEY.includes('HIER_');
 const labels={overview:['Übersicht','Zentrale Planung von Projekten, Aufgaben und Teamkapazitäten.'],projects:['Projekte/Aufgaben','Alle Vorhaben mit Fortschritt, Verantwortlichkeiten und Prioritäten.'],teams:['Teams','Kapazitäten für Projekte/Aufgaben und Betrieb verwalten.'],allocations:['Zuteilungen','Personalressourcen je Team und Zeitraum planen.'],gantt:['Gantt-Planung','Projekt- und Aufgabenlaufzeiten auf einer gemeinsamen Zeitachse.']};
-function setView(view){state.view=view;$$('.nav').forEach(n=>n.classList.toggle('active',n.dataset.view===view));$$('.view').forEach(v=>v.classList.toggle('hidden',v.id!==`view-${view}`));$('#page-title').textContent=labels[view][0];$('#page-title').classList.toggle('hidden',view==='overview');$('#page-desc').textContent=labels[view][1];$('#page-desc').classList.toggle('hidden',['overview','projects','gantt'].includes(view));$('#eyebrow').classList.toggle('hidden',['projects','gantt'].includes(view));$('#new-project').classList.toggle('hidden',!['overview','projects'].includes(view));render()}
+function setView(view){state.view=view;$$('.nav').forEach(n=>n.classList.toggle('active',n.dataset.view===view));$$('.view').forEach(v=>v.classList.toggle('hidden',v.id!==`view-${view}`));$('#page-title').textContent=labels[view][0];$('#page-title').classList.toggle('hidden',view==='overview');$('#page-desc').textContent=labels[view][1];$('#page-desc').classList.toggle('hidden',['overview','projects','gantt'].includes(view));$('#eyebrow').classList.add('hidden');$('#new-project').classList.toggle('hidden',!['overview','projects'].includes(view));render()}
 const orderByDate=(a,b)=>(a.start_date||'').localeCompare(b.start_date||'');
 const numberComparator=(a,b)=>String(a.number||'').localeCompare(String(b.number||''),'de-CH',{numeric:true,sensitivity:'base'});
 const selectedStatuses=(container='#project-status-options')=>$$(container+' input[type=checkbox]:checked').map(i=>i.value);
