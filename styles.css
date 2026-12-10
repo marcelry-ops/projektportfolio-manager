@@ -360,3 +360,12 @@ main{max-width:none;padding:22px 24px 44px}
 #view-allocations td.actions .secondary{padding-inline:7px}
 #view-allocations .pill{padding:3px 6px;font-size:10px}
 @media(max-width:1100px){#view-allocations>.panel{padding:13px}#view-allocations .panel-header{flex-direction:column}#view-allocations .panel-header .subtle{max-width:none}}
+
+/* Version 3.20: Direkte Navigation von Zuteilungen zu Projekten/Aufgaben */
+.allocation-project-path{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0}
+.allocation-project-link{display:inline;padding:2px 0;border:0;background:transparent;color:var(--blue);font:inherit;font-weight:650;text-align:left;line-height:1.35;cursor:pointer;text-decoration:underline;text-underline-offset:2px;white-space:normal}
+.allocation-project-link:hover,.allocation-project-link:focus-visible{color:var(--green);text-decoration-thickness:2px}
+.allocation-parent-link{font-weight:750;white-space:nowrap}
+.allocation-project-separator{color:var(--muted);font-size:11px}
+.allocation-project-missing{color:var(--muted);font-style:italic}
+#view-allocations td:first-child{overflow-wrap:anywhere}
