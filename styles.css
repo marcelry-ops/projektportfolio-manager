@@ -298,3 +298,16 @@ main{max-width:none;padding:22px 24px 44px}
     width: 96px !important; min-width: 96px !important; max-width: 96px !important;
   }
 }
+
+/* Version 3.16 – Dashboard verbreitert, Projektaktionen vereinfacht und globale Breadcrumb-Zeile entfernt. */
+.top{display:none!important}
+#view-overview .current-load-panel{width:100%;grid-column:1/-1}
+#view-overview #current-load{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));column-gap:28px;align-items:start}
+#view-overview #current-load .item-row{min-width:0}
+#view-overview #current-load .progress-track{width:100%}
+.load-project-link{flex:1 1 auto;min-width:0;padding:0;border:0;background:transparent;color:var(--ink);font:inherit;font-weight:650;text-align:left;cursor:pointer;line-height:1.25}
+.load-project-link:hover{color:var(--blue);text-decoration:underline}
+.load-project-link:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:3px}
+#view-projects .project-row-actions{min-width:100px}
+#view-projects .project-row-actions .project-delete-button{font-size:11px;padding:4px 7px}
+@media(max-width:760px){#view-overview #current-load{grid-template-columns:1fr}}
