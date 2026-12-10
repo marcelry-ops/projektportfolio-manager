@@ -311,3 +311,32 @@ main{max-width:none;padding:22px 24px 44px}
 #view-projects .project-row-actions{min-width:100px}
 #view-projects .project-row-actions .project-delete-button{font-size:11px;padding:4px 7px}
 @media(max-width:760px){#view-overview #current-load{grid-template-columns:1fr}}
+
+
+/* 3.17: Umschaltung der aktuellen Teamauslastung zwischen Balken- und Kreisdiagramm */
+.current-load-header{align-items:center}
+.load-view-toggle{display:inline-flex;align-items:center;gap:3px;padding:3px;border:1px solid var(--line);border-radius:9px;background:#f5f8f8;flex-shrink:0}
+.load-view-toggle button{border:0;background:transparent;color:var(--ink);border-radius:6px;padding:6px 11px;font-size:12px;font-weight:650;white-space:nowrap}
+.load-view-toggle button.active{background:var(--navy);color:#fff;box-shadow:0 1px 3px #102f3a25}
+#current-load{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.current-load-card{min-width:0;border:1px solid var(--line);border-radius:9px;padding:12px 14px;background:#fff}
+.current-load-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:12px}
+.current-load-bar{display:flex;align-items:center;gap:10px}
+.current-load-bar .progress-track{height:11px;position:relative;flex:1;min-width:60px;margin:0;overflow:hidden}
+.current-load-ops,.current-load-allocated{position:absolute;top:0;bottom:0}
+.current-load-ops{left:0;background:var(--cyan)}
+.current-load-allocated{background:var(--lime)}
+.current-load-over{position:absolute;right:0;top:0;bottom:0;width:3px;background:var(--red)}
+.current-load-percent{font-size:12px;min-width:38px;text-align:right}
+.current-load-pie-wrap{display:flex;align-items:center;gap:14px;min-height:94px}
+.current-load-donut{width:86px;height:86px;flex:0 0 86px;border-radius:50%;background:var(--donut);position:relative;display:grid;place-items:center}
+.current-load-donut::before{content:"";position:absolute;inset:17px;border-radius:50%;background:#fff}
+.current-load-donut.overloaded{outline:3px solid var(--red);outline-offset:2px}
+.current-load-donut>span{position:relative;z-index:1;font-size:17px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.current-load-donut>span small{font-size:10px;margin-left:1px}
+.current-load-pie-legend{display:grid;gap:5px;font-size:10px;color:var(--muted);min-width:0}
+.current-load-pie-legend span{white-space:nowrap}
+.current-load-pie-legend .dot{width:8px;height:8px;margin-right:5px}
+.current-load-pie-legend .dot.free{background:#eaf0f1}
+.current-load-pie-foot{margin-top:7px}
+@media(max-width:600px){.current-load-header{align-items:flex-start;flex-direction:column}.load-view-toggle{align-self:flex-start}.current-load-pie-wrap{gap:10px}.current-load-donut{width:76px;height:76px;flex-basis:76px}}
