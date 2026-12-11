@@ -406,3 +406,26 @@ main{max-width:none;padding:22px 24px 44px}
 #team-resource-field,#employee-resource-field{min-width:0}
 .gantt-team small{display:block;font-size:9px;color:var(--muted);margin-top:2px}
 @media(max-width:700px){.employee-row{align-items:flex-start;flex-direction:column}.employee-actions{width:100%}}
+
+
+/* Version 3.30 – Teamübersicht nutzt die volle verfügbare Breite */
+#view-teams .panel{width:100%;max-width:none}
+#team-cards.team-grid{width:100%;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:stretch;gap:16px}
+#team-cards .team-card{width:100%;min-width:0;padding:20px 22px;display:flex;flex-direction:column}
+#team-cards .team-card h3{font-size:18px;line-height:1.3;margin:0 0 14px;overflow-wrap:anywhere}
+#team-cards .team-card .facts{align-items:flex-start;gap:16px;line-height:1.45;margin:7px 0}
+#team-cards .team-card .facts span{flex:1;min-width:0}
+#team-cards .team-card .facts strong{flex:0 0 auto;min-width:86px;text-align:right;font-size:15px;white-space:nowrap}
+#team-cards .team-card .subtle{margin:6px 0}
+#team-cards .team-card-actions{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0 2px}
+#team-cards .team-card-actions button{margin:0;min-height:38px}
+#team-cards .team-card h4{font-size:13px;margin:16px 0 6px}
+#team-cards .employee-row{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:7px;padding:10px 0}
+#team-cards .employee-row>span:first-child{width:100%;min-width:0;display:grid;gap:4px}
+#team-cards .employee-row strong{font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+#team-cards .employee-row small{font-size:11px;line-height:1.45;overflow-wrap:anywhere}
+#team-cards .employee-actions{width:100%;display:flex;align-items:center;justify-content:flex-start;gap:7px;flex-wrap:wrap}
+#team-cards .employee-actions button{margin:0;min-height:30px;padding:5px 10px;font-size:11px}
+#team-cards .team-card .tiny{font-size:10px;line-height:1.4;margin-top:10px}
+@media(max-width:900px){#team-cards.team-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}}
+@media(max-width:600px){#team-cards.team-grid{grid-template-columns:minmax(0,1fr);gap:12px}#team-cards .team-card{padding:16px}#team-cards .team-card .facts strong{min-width:76px}}
