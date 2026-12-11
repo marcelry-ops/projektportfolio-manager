@@ -373,3 +373,10 @@ main{max-width:none;padding:22px 24px 44px}
 /* Version 3.21: Export der gefilterten Projekt-/Aufgabenliste */
 #view-projects .projects-export-button{margin-left:auto;white-space:nowrap;height:34px;padding:6px 11px;font-size:11px;flex:0 0 auto}
 @media(max-width:900px){#view-projects .projects-export-button{margin-left:0}}
+
+
+/* Version 3.23 – KPI-Chips auf der Übersicht als Filteraktionen */
+.kpi-chip-button{appearance:none;border:1px solid transparent;font:inherit;text-align:left;cursor:pointer;transition:filter .15s ease,transform .15s ease,box-shadow .15s ease}
+.kpi-chip-button:hover{filter:brightness(.96);transform:translateY(-1px);box-shadow:0 1px 4px #102f3a18}
+.kpi-chip-button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.kpi-chip-button:active{transform:translateY(0)}
