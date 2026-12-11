@@ -177,7 +177,7 @@ async function updateInlineProjectField(select){
 function renderProjects(){
  const q=($('#project-search').value||'').toLowerCase(),kind=$('#project-kind-filter').value,statuses=selectedStatuses(),priorities=selectedPriorities();
  const matches=state.projects.filter(p=>(!kind||p.kind===kind)&&statuses.includes(p.status)&&priorities.includes(p.priority)&&[p.number,p.name,p.client,p.leader_cis].some(v=>String(v||'').toLowerCase().includes(q)));
- const ids=new Set(matches.map(p=>p.id));for(const p of matches)if(p.parent_id){const parent=project(p.parent_id);if(parent&&statuses.includes(parent.status))ids.add(p.parent_id)}
+ const ids=new Set(matches.map(p=>p.id));for(const p of matches)if(p.parent_id){const parent=project(p.parent_id);if(parent&&statuses.includes(parent.status)&&priorities.includes(parent.priority))ids.add(p.parent_id)}
  const rows=projectOrder(state.projects.filter(p=>ids.has(p.id)));
  const statusesList=['Geplant','In Arbeit','Pausiert','Abgeschlossen'],prioritiesList=['niedrig','normal','hoch'];
  const statusClass={Geplant:'status-geplant','In Arbeit':'status-in-arbeit',Pausiert:'status-pausiert',Abgeschlossen:'status-abgeschlossen'};
@@ -200,7 +200,7 @@ function exportProjectsXlsx(){
  const statuses=selectedStatuses(),priorities=selectedPriorities();
  const matches=state.projects.filter(p=>(!kind||p.kind===kind)&&statuses.includes(p.status)&&priorities.includes(p.priority)&&[p.number,p.name,p.client,p.leader_cis].some(v=>String(v||'').toLowerCase().includes(q)));
  const ids=new Set(matches.map(p=>p.id));
- for(const p of matches){if(p.parent_id){const parent=project(p.parent_id);if(parent&&statuses.includes(parent.status))ids.add(parent.id)}}
+ for(const p of matches){if(p.parent_id){const parent=project(p.parent_id);if(parent&&statuses.includes(parent.status)&&priorities.includes(parent.priority))ids.add(parent.id)}}
  const rows=projectOrder(state.projects.filter(p=>ids.has(p.id)));
  const data=[['Nr.','Projekt/Aufgabe','Art','Projektleiter CIS','Status','Priorität','Fortschritt (%)','Zeitraum','Start','Ende']];
  for(const p of rows){
