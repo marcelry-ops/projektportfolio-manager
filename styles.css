@@ -380,3 +380,10 @@ main{max-width:none;padding:22px 24px 44px}
 .kpi-chip-button:hover{filter:brightness(.96);transform:translateY(-1px);box-shadow:0 1px 4px #102f3a18}
 .kpi-chip-button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .kpi-chip-button:active{transform:translateY(0)}
+
+/* v3.27: explizite Monatsauswahl für Balken- und Kreisdiagramm */
+.current-load-tools{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.current-load-month-label{display:grid;gap:4px;font-size:11px;font-weight:700;color:var(--muted)}
+.current-load-month-label input{min-width:145px;min-height:38px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:12px}
+.current-load-period{margin-top:4px}
+@media(max-width:600px){.current-load-tools{width:100%;align-items:flex-start;flex-direction:column}.current-load-month-label input{min-width:0;width:100%}}
