@@ -74,7 +74,7 @@ function renderKPIs(){
  const card=(kind,title)=>{
   const rows=state.projects.filter(p=>p.kind===kind);
   const statusHtml=statusItems.map(status=>`<button type="button" class="kpi-chip kpi-chip-button status-${status.toLowerCase().replaceAll(' ','-')}" data-kpi-filter data-kpi-kind="${kind}" data-kpi-filter-type="status" data-kpi-filter-value="${esc(status)}" title="${esc(title)} mit Status ${esc(status)} anzeigen" aria-label="${esc(title)} mit Status ${esc(status)} anzeigen"><span>${esc(status)}</span><strong>${rows.filter(p=>p.status===status).length}</strong></button>`).join('');
-  const priorityHtml=priorityItems.map(([value,label])=>`<button type="button" class="kpi-chip kpi-chip-button priority-${value}" data-kpi-filter data-kpi-kind="${kind}" data-kpi-filter-type="priority" data-kpi-filter-value="${value}" title="${esc(title)} mit Priorität ${label} anzeigen" aria-label="${esc(title)} mit Priorität ${label} anzeigen"><span>${label}</span><strong>${rows.filter(p=>p.priority===value).length}</strong></button>`).join('');
+  const priorityHtml=priorityItems.map(([value,label])=>`<button type="button" class="kpi-chip kpi-chip-button priority-${value}" data-kpi-filter data-kpi-kind="${kind}" data-kpi-filter-type="priority" data-kpi-filter-value="${value}" title="${esc(title)} mit Priorität ${label} anzeigen" aria-label="${esc(title)} mit Priorität ${label} anzeigen"><span>${label}</span><strong>${rows.filter(p=>p.priority===value&&p.status!=='Abgeschlossen').length}</strong></button>`).join('');
   return `<article class="stat portfolio-stat"><div class="portfolio-stat-head"><h2>${title}</h2><strong class="portfolio-total">${rows.length}</strong></div><div class="portfolio-stat-groups"><section><h3>Status</h3><div class="kpi-chip-list">${statusHtml}</div></section><section><h3>Priorität</h3><div class="kpi-chip-list">${priorityHtml}</div></section></div></article>`;
  };
  $('#kpis').innerHTML=card('Projekt','Projekte')+card('Aufgabe','Aufgaben');
@@ -90,10 +90,9 @@ function applyKpiFilter(button){
   statusInputs.forEach(input=>input.checked=input.value===value);
   priorityInputs.forEach(input=>input.checked=true);
  }else{
-  // KPI-Prioritaetszahlen zaehlen alle Datensaetze dieser Prioritaet,
-  // einschliesslich abgeschlossener Vorhaben. Deshalb muessen beim Klick
-  // auf eine Prioritaet auch alle Statuswerte aktiviert werden.
-  statusInputs.forEach(input=>input.checked=true);
+  // Prioritaets-KPIs und Trefferliste behandeln abgeschlossene Vorhaben
+  // einheitlich: alle offenen Status werden eingeschlossen, Abgeschlossen bleibt aus.
+  statusInputs.forEach(input=>input.checked=input.value!=='Abgeschlossen');
   priorityInputs.forEach(input=>input.checked=input.value===value);
  }
  setView('projects');
