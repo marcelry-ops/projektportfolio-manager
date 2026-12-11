@@ -90,7 +90,10 @@ function applyKpiFilter(button){
   statusInputs.forEach(input=>input.checked=input.value===value);
   priorityInputs.forEach(input=>input.checked=true);
  }else{
-  statusInputs.forEach(input=>input.checked=input.value!=='Abgeschlossen');
+  // KPI-Prioritaetszahlen zaehlen alle Datensaetze dieser Prioritaet,
+  // einschliesslich abgeschlossener Vorhaben. Deshalb muessen beim Klick
+  // auf eine Prioritaet auch alle Statuswerte aktiviert werden.
+  statusInputs.forEach(input=>input.checked=true);
   priorityInputs.forEach(input=>input.checked=input.value===value);
  }
  setView('projects');
