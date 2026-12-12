@@ -429,3 +429,8 @@ main{max-width:none;padding:22px 24px 44px}
 #team-cards .team-card .tiny{font-size:10px;line-height:1.4;margin-top:10px}
 @media(max-width:900px){#team-cards.team-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}}
 @media(max-width:600px){#team-cards.team-grid{grid-template-columns:minmax(0,1fr);gap:12px}#team-cards .team-card{padding:16px}#team-cards .team-card .facts strong{min-width:76px}}
+
+/* Version 3.32 – Teamloeschung klar und kompakt kennzeichnen */
+#team-cards .team-card-actions button[data-delete-team]{margin-left:auto;border-color:#e7c9c9;color:var(--red);background:#fffafa}
+#team-cards .team-card-actions button[data-delete-team]:hover{background:#fff0f0;border-color:#d99a9a}
+@media(max-width:600px){#team-cards .team-card-actions button[data-delete-team]{margin-left:0}}
