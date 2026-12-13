@@ -434,3 +434,17 @@ main{max-width:none;padding:22px 24px 44px}
 #team-cards .team-card-actions button[data-delete-team]{margin-left:auto;border-color:#e7c9c9;color:var(--red);background:#fffafa}
 #team-cards .team-card-actions button[data-delete-team]:hover{background:#fff0f0;border-color:#d99a9a}
 @media(max-width:600px){#team-cards .team-card-actions button[data-delete-team]{margin-left:0}}
+
+
+/* Version 3.33 – Filter für Team-Zeitleiste: Vorhabenart und einzelnes Team */
+.load-filters{display:flex;align-items:end;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.load-filters label{min-width:125px;gap:4px}
+.load-filters label:nth-child(1){min-width:172px}
+.load-filters label:nth-child(2){min-width:190px}
+.load-filters label:nth-child(3){min-width:145px}
+.load-filters label:nth-child(4){min-width:85px;width:90px}
+.load-filters input,.load-filters select{height:36px;min-height:36px;padding:6px 9px;font-size:11px}
+.load-detail.load-context-only{background:#f5f8f8;color:#748991}
+.load-detail-track.load-context-track{background-color:#f8fafb}
+@media(max-width:1080px){.load-filters{justify-content:flex-start}.load-filters label:nth-child(2){min-width:165px}}
+@media(max-width:650px){.load-filters{width:100%;display:grid;grid-template-columns:1fr 1fr}.load-filters label{min-width:0!important;width:auto!important}.load-filters label:nth-child(2){grid-column:auto}}
