@@ -448,3 +448,27 @@ main{max-width:none;padding:22px 24px 44px}
 .load-detail-track.load-context-track{background-color:#f8fafb}
 @media(max-width:1080px){.load-filters{justify-content:flex-start}.load-filters label:nth-child(2){min-width:165px}}
 @media(max-width:650px){.load-filters{width:100%;display:grid;grid-template-columns:1fr 1fr}.load-filters label{min-width:0!important;width:auto!important}.load-filters label:nth-child(2){grid-column:auto}}
+
+
+/* Version 3.34 – konfigurierbarer Excel-Export für die Gantt-Planung */
+.export-dialog{width:min(980px,calc(100vw - 32px));max-width:980px;max-height:88vh;border:1px solid var(--line);border-radius:14px;padding:0;box-shadow:0 18px 60px #102f382b}
+.export-dialog::backdrop{background:#102f3866;backdrop-filter:blur(2px)}
+.export-dialog-form{padding:22px;max-height:88vh;overflow:auto}
+.export-dialog .modal-header{position:sticky;top:-22px;background:#fff;z-index:2;padding:4px 0 14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.export-dialog-intro{font-size:12px;color:var(--muted);margin:0 0 15px;line-height:1.6}
+.export-config-grid{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(340px,1.2fr);gap:18px}
+.export-config-section{border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.export-config-section h3{font-size:14px;margin:0 0 13px}
+.export-config-section>label{margin-bottom:11px}
+.export-filter-group{margin:13px 0}.export-filter-group>strong{display:block;font-size:12px;margin-bottom:7px}
+.export-value-options{display:flex;flex-wrap:wrap;gap:7px 12px}
+.export-value-options label,.export-field-option{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--ink)}
+.export-value-options input,.export-field-option input{width:auto;margin:0;accent-color:var(--blue)}
+.export-bool-filters{display:grid;grid-template-columns:1fr;gap:9px;margin-top:13px}
+.export-fields-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.export-fields-head>div{display:flex;gap:10px}.export-fields-head .linkbutton{font-size:11px;padding:3px 5px}
+.export-field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.export-field-option{padding:7px 8px;border:1px solid #e8eeee;border-radius:7px;min-height:34px}
+.export-field-option:has(input:checked){background:#f1f7f8;border-color:#c8dcdf}
+@media(max-width:720px){.export-config-grid{grid-template-columns:1fr}.export-field-grid{grid-template-columns:1fr 1fr}.export-dialog-form{padding:15px}}
+@media(max-width:420px){.export-field-grid{grid-template-columns:1fr}}
