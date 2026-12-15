@@ -472,3 +472,10 @@ main{max-width:none;padding:22px 24px 44px}
 .export-field-option:has(input:checked){background:#f1f7f8;border-color:#c8dcdf}
 @media(max-width:720px){.export-config-grid{grid-template-columns:1fr}.export-field-grid{grid-template-columns:1fr 1fr}.export-dialog-form{padding:15px}}
 @media(max-width:420px){.export-field-grid{grid-template-columns:1fr}}
+
+/* Version 3.35 – Abteilungsfilter und Abteilungskennzeichnung */
+.load-filters label:first-child select,
+.gantt-filter-row>label:first-child,
+#view-projects .table-top>label:nth-child(2){min-width:150px}
+.team-department{margin:2px 0 8px;color:#607a82;font-weight:650}
+.gantt-label-sticky>small{display:block;font-size:9px;color:#607a82;margin:2px 0 0 22px;white-space:nowrap}
