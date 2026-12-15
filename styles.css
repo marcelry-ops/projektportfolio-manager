@@ -528,3 +528,28 @@ main{max-width:none;padding:22px 24px 44px}
 #view-allocations .allocation-project-separator{flex:0 0 auto;white-space:nowrap}
 #view-allocations .pill{white-space:nowrap}
 @media(max-width:1100px){#view-allocations>.panel{padding:13px}#view-allocations .panel-header{flex-direction:column}#view-allocations .panel-header .subtle{max-width:none}}
+
+
+/* Version 3.39 – Spalten der Zuteilungsübersicht enger zusammenführen */
+#view-allocations .table-scroll{width:100%;max-width:100%;overflow-x:auto;overflow-y:visible;-webkit-overflow-scrolling:touch}
+#view-allocations table{width:100%;min-width:1550px;table-layout:fixed;border-collapse:collapse;border-spacing:0}
+#view-allocations th,#view-allocations td{white-space:nowrap;vertical-align:middle}
+#view-allocations th{padding:7px 6px;font-size:9px;letter-spacing:.045em}
+#view-allocations td{height:40px;padding:5px 6px;line-height:1.15;font-size:11px;overflow:hidden;text-overflow:ellipsis}
+#view-allocations th:nth-child(1),#view-allocations td:nth-child(1){width:17%}
+#view-allocations th:nth-child(2),#view-allocations td:nth-child(2){width:7%}
+#view-allocations th:nth-child(3),#view-allocations td:nth-child(3){width:22%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#view-allocations th:nth-child(4),#view-allocations td:nth-child(4),#view-allocations th:nth-child(5),#view-allocations td:nth-child(5){width:7.5%;white-space:nowrap}
+#view-allocations th:nth-child(6),#view-allocations td:nth-child(6){width:10%;white-space:nowrap}
+#view-allocations th:nth-child(7),#view-allocations td:nth-child(7){width:8%;white-space:nowrap}
+#view-allocations th:nth-child(8),#view-allocations td:nth-child(8){width:21%;white-space:nowrap}
+#view-allocations td.actions{display:table-cell;white-space:nowrap;overflow:hidden;text-align:left;padding-left:5px;padding-right:5px}
+#view-allocations td.actions button{display:inline-block;vertical-align:middle;margin:0 2px 0 0;white-space:nowrap;min-height:26px;height:26px;padding:4px 6px;font-size:10px;flex:none}
+#view-allocations td.actions button:last-child{margin-right:0}
+#view-allocations .allocation-project-path{display:inline-flex;align-items:center;flex-wrap:nowrap;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:middle;gap:3px}
+#view-allocations .allocation-project-link{display:inline-block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;flex:0 1 auto;word-break:keep-all}
+#view-allocations .allocation-parent-link{flex:0 0 auto;white-space:nowrap}
+#view-allocations .allocation-project-separator{flex:0 0 auto;white-space:nowrap}
+#view-allocations .pill{white-space:nowrap}
+@media(max-width:1600px){#view-allocations table{min-width:1550px}}
+@media(max-width:1100px){#view-allocations>.panel{padding:13px}#view-allocations .panel-header{flex-direction:column}#view-allocations .panel-header .subtle{max-width:none}}
