@@ -479,3 +479,18 @@ main{max-width:none;padding:22px 24px 44px}
 #view-projects .table-top>label:nth-child(2){min-width:150px}
 .team-department{margin:2px 0 8px;color:#607a82;font-weight:650}
 .gantt-label-sticky>small{display:block;font-size:9px;color:#607a82;margin:2px 0 0 22px;white-space:nowrap}
+
+
+/* Version 3.36 - Filterleiste der Team-Zeitleiste nutzt die ganze Panelbreite. */
+#view-overview .load-panel-header{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;justify-content:stretch;gap:10px;margin-bottom:15px}
+#view-overview .load-panel-title{min-width:0}
+#view-overview .load-panel-title h2{margin-bottom:2px}
+#view-overview .load-filters{display:grid;width:100%;grid-template-columns:minmax(140px,1fr) minmax(160px,1.15fr) minmax(140px,1fr) minmax(235px,1.55fr);align-items:end;justify-content:stretch;gap:8px}
+#view-overview .load-filters>label{width:auto;min-width:0;gap:4px}
+#view-overview .load-filters>label:nth-child(1),#view-overview .load-filters>label:nth-child(2),#view-overview .load-filters>label:nth-child(3){min-width:0;width:auto}
+#view-overview .load-filters input,#view-overview .load-filters select{width:100%;min-width:0;height:36px;min-height:36px;padding:6px 9px;font-size:11px}
+#view-overview .load-range-fields{display:grid;grid-template-columns:minmax(130px,1.15fr) minmax(86px,.75fr);gap:8px;align-items:end;min-width:0}
+#view-overview .load-range-fields label{min-width:0;width:auto;gap:4px}
+#view-overview .load-range-fields input,#view-overview .load-range-fields select{width:100%;min-width:0}
+@media(max-width:1050px){#view-overview .load-filters{grid-template-columns:repeat(2,minmax(0,1fr))}#view-overview .load-range-fields{grid-template-columns:minmax(0,1.15fr) minmax(86px,.75fr)}}
+@media(max-width:560px){#view-overview .load-filters{grid-template-columns:minmax(0,1fr)}#view-overview .load-range-fields{grid-template-columns:minmax(0,1fr) minmax(90px,.65fr)}}
