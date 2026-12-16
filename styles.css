@@ -553,3 +553,10 @@ main{max-width:none;padding:22px 24px 44px}
 #view-allocations .pill{white-space:nowrap}
 @media(max-width:1600px){#view-allocations table{min-width:1550px}}
 @media(max-width:1100px){#view-allocations>.panel{padding:13px}#view-allocations .panel-header{flex-direction:column}#view-allocations .panel-header .subtle{max-width:none}}
+
+/* v3.40: fixed column headers within both scroll containers. */
+#view-projects .table-scroll,#view-gantt #gantt-chart{max-height:65vh;max-height:65dvh;overflow:auto;position:relative;isolation:isolate;}
+#view-projects .table-scroll table{border-collapse:separate;border-spacing:0;}
+#view-projects .table-scroll thead th{position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 1px 0 var(--line);}
+#view-gantt #gantt-chart .gantt-compact .tl-head{position:sticky;top:0;z-index:5;background:#eaf2f3;align-self:stretch;}
+#view-gantt #gantt-chart .gantt-compact .tl-head.gantt-label-sticky{left:0;z-index:6;}
