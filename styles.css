@@ -560,3 +560,6 @@ main{max-width:none;padding:22px 24px 44px}
 #view-projects .table-scroll thead th{position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 1px 0 var(--line);}
 #view-gantt #gantt-chart .gantt-compact .tl-head{position:sticky;top:0;z-index:5;background:#eaf2f3;align-self:stretch;}
 #view-gantt #gantt-chart .gantt-compact .tl-head.gantt-label-sticky{left:0;z-index:6;}
+
+/* 3.42: overdue project/task labels only */
+#view-projects .overdue-project, #view-gantt .overdue-project { color: #c51a1c !important; }
