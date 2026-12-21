@@ -565,3 +565,18 @@ main{max-width:none;padding:22px 24px 44px}
 #view-projects .overdue-project, #view-gantt .overdue-project { color: #c51a1c !important; }
 
 .portfolio-stat-groups{grid-template-columns:1.2fr 1fr auto;gap:10px}.overdue-kpi{background:#fbe5e5!important;color:#c51a1c!important}.overdue-filter{display:flex;align-items:center;gap:6px;white-space:nowrap}.overdue-filter input{width:auto;min-height:0}@media(max-width:1100px){.portfolio-stat-groups{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+
+/* 3.44: compact, single-line KPI groups in both portfolio cards. */
+#kpis .portfolio-stat { container-type:inline-size; }
+#kpis .portfolio-stat-groups { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:8px 12px; }
+#kpis .portfolio-stat-groups section { flex:0 0 auto; min-width:0; max-width:100%; }
+#kpis .kpi-chip-list { flex-wrap:nowrap; gap:3px; }
+#kpis .kpi-chip-button { font-size:11px; line-height:1.2; padding:4px 5px; gap:4px; min-height:0; }
+#kpis .kpi-chip-button strong { font-size:11px; }
+@container (max-width: 650px) {
+  #kpis .portfolio-stat-groups { gap:6px; justify-content:flex-start; }
+  #kpis .kpi-chip-button { font-size:10px; padding:3px 3px; gap:3px; }
+  #kpis .kpi-chip-button strong { font-size:10px; }
+  #kpis .kpi-chip-list { gap:2px; }
+}
+@container (max-width: 320px) { #kpis .kpi-chip-list { flex-wrap:wrap; } }
