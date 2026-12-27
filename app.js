@@ -672,15 +672,8 @@ async function removeProject(id){
   const ids=ordered;
   const files=state.attachments.filter(a=>ids.includes(a.project_id));
   const paths=files.map(f=>f.storage_path).filter(Boolean);
-  if(paths.length){await request(state.db.storage.from('portfolio-attachments').remove(paths));}
-  // Remove dependent records explicitly; the self-reference uses ON DELETE RESTRICT.
-  await request(state.db.from('attachments').delete().in('project_id',ids));
-  await request(state.db.from('comments').delete().in('project_id',ids));
-  await request(state.db.from('allocations').delete().in('project_id',ids));
-  for(const pid of ordered){
-   const removed=await request(state.db.from('projects').delete().eq('id',pid).select('id'));
-   if(!removed?.length)throw new Error(`Eintrag ${pid} wurde nicht gelöscht. Bitte DELETE-Rechte und RLS-Richtlinien prüfen.`);
-  }
+  const removedPaths=await request(state.db.rpc('portfolio_delete_project_secure',{target_id:id}));
+  if(removedPaths?.length){try{await request(state.db.storage.from('portfolio-attachments').remove(removedPaths));}catch(err){alert('Projekt gelöscht, Dateibereinigung fehlgeschlagen. Administrator informieren. '+err.message);}}
   if(state.modal?.type==='project')$('#modal').close();state.modal=null;
   await load();message(`«${label}» und ${childCount} untergeordnete Einträge wurden gelöscht.`);
  }catch(error){fail(new Error('Löschen fehlgeschlagen: '+(error?.message||String(error))+' Prüfe die beigefügte SQL-Berechtigungsmigration.'));}
@@ -720,15 +713,28 @@ const EMAIL_STORAGE_KEY='portfolio-manager-login-email';
 function loadRememberedEmail(){try{const val=localStorage.getItem(EMAIL_STORAGE_KEY);if(val){$('#login-email').value=val;$('#remember-email').checked=true}}catch(e){console.warn('E-Mail nicht lokal speicherbar',e)}}
 function rememberEmail(){try{const email=$('#login-email').value.trim();if($('#remember-email').checked&&email)localStorage.setItem(EMAIL_STORAGE_KEY,email);else localStorage.removeItem(EMAIL_STORAGE_KEY)}catch(e){console.warn('E-Mail nicht lokal speicherbar',e)}}
 function feedback(id,text,error=false){const el=$(id);el.textContent=text;el.classList.remove('hidden');el.classList.toggle('error',error)}
-function loginMode(reset=false){show('#login');$('#login-form').classList.toggle('hidden',reset);$('#recovery-form').classList.toggle('hidden',!reset);$('#request-reset-form').classList.add('hidden');hide('#app')}
+function loginMode(reset=false){hide('#mfa-form');show('#login');$('#login-form').classList.toggle('hidden',reset);$('#recovery-form').classList.toggle('hidden',!reset);$('#request-reset-form').classList.add('hidden');hide('#app')}
 function openResetRequest(){show('#login');hide('#app');hide('#login-form');hide('#recovery-form');show('#request-reset-form');$('#reset-email').value=$('#login-email').value.trim()||'';$('#reset-request-feedback').classList.add('hidden');$('#reset-email').focus()}
 async function submitResetRequest(event){event.preventDefault();const email=$('#reset-email').value.trim();const button=$('#reset-request-submit');if(!email||!$('#reset-email').checkValidity()){feedback('#reset-request-feedback','Bitte eine gültige E-Mail-Adresse eingeben.',true);return}button.disabled=true;try{const redirect=window.location.origin+window.location.pathname;const {error}=await state.db.auth.resetPasswordForEmail(email,{redirectTo:redirect});if(error)throw error;feedback('#reset-request-feedback','Falls für diese E-Mail-Adresse ein Konto besteht, wird ein Link zum Zurücksetzen versendet. Bitte Posteingang und Spam prüfen. Öffne den Link auf diesem Gerät.');}catch(err){feedback('#reset-request-feedback',authError(err),true);console.error(err)}finally{button.disabled=false}}
 function authError(e){const m=String(e?.message||e||'Unbekannter Fehler');const lower=m.toLowerCase();if(lower.includes('invalid login credentials'))return 'E-Mail oder Passwort ungültig. Bitte Zugangsdaten prüfen oder einen Anmeldelink anfordern.';if(lower.includes('email not confirmed'))return 'Die E-Mail-Adresse ist in Supabase noch nicht bestätigt. Bitte Bestätigungs-E-Mail öffnen oder die Authentifizierungseinstellungen prüfen.';if(lower.includes('refresh token')&&(lower.includes('invalid')||lower.includes('not found')))return 'Die gespeicherte Anmeldung ist abgelaufen oder ungültig. Bitte erneut mit E-Mail und Passwort anmelden.';if(lower.includes('failed to fetch')||lower.includes('network'))return 'Supabase ist momentan nicht erreichbar. Bitte Internetverbindung und Supabase-Projektstatus prüfen.';if(lower.includes('password should be'))return 'Das Passwort erfüllt die in Supabase festgelegten Anforderungen nicht.';return m}
 async function handlePasswordLogin(e){e.preventDefault();const btn=$('#login-submit');btn.disabled=true;$('#login-feedback').classList.add('hidden');try{const email=$('#login-email').value.trim();if(!email||!$('#login-email').checkValidity())throw Error('Bitte eine gültige E-Mail-Adresse eingeben.');if(!$('#login-password').value)throw Error('Bitte ein Passwort eingeben oder den Anmeldelink verwenden.');if(!state.db)throw Error('Die Verbindung zu Supabase ist noch nicht bereit. Bitte Seite aktualisieren.');rememberEmail();const {data,error}=await state.db.auth.signInWithPassword({email,password:$('#login-password').value});if(error)throw error;if(!data?.user)throw Error('Supabase hat kein angemeldetes Benutzerkonto zurückgegeben.');$('#login-password').value='';await activateAuthenticatedUser(data.user)}catch(err){feedback('#login-feedback',authError(err),true);console.error('Passwort-Anmeldung fehlgeschlagen:',err)}finally{btn.disabled=false}}
 async function sendAuthEmail(mode){const email=$('#login-email').value.trim();if(!email||!$('#login-email').checkValidity()){feedback('#login-feedback','Bitte zuerst eine gültige E-Mail-Adresse eingeben.',true);return}rememberEmail();const button=$('#send-magic');button.disabled=true;try{const redirect=window.location.origin+window.location.pathname;const {error}=await state.db.auth.signInWithOtp({email,options:{emailRedirectTo:redirect,shouldCreateUser:false}});if(error)throw error;feedback('#login-feedback','Falls die E-Mail-Adresse bei Supabase registriert ist, erhältst du einen '+'Anmeldelink.'+' Prüfe auch den Spam-Ordner.')}catch(err){feedback('#login-feedback',authError(err),true);console.error(err)}finally{button.disabled=false}}
 async function handleNewPassword(e){e.preventDefault();const first=$('#new-password').value,second=$('#confirm-password').value;if(first!==second){feedback('#recovery-feedback','Die beiden Passwörter stimmen nicht überein.',true);return}if(first.length<12||!/[A-Za-z]/.test(first)||!/[0-9]/.test(first)){feedback('#recovery-feedback','Mindestens 12 Zeichen sowie Buchstaben und Zahlen verwenden.',true);return}const btn=$('#recovery-submit');btn.disabled=true;try{const {error}=await state.db.auth.updateUser({password:first});if(error)throw error;$('#new-password').value='';$('#confirm-password').value='';const {data:{user},error:authErr}=await state.db.auth.getUser();if(authErr)throw authErr;feedback('#recovery-feedback','Passwort erfolgreich gesetzt.');if(user)await setUser(user);else loginMode(false);message('Neues Passwort gespeichert. Deine Sitzung wird automatisch wiederhergestellt.')}catch(err){feedback('#recovery-feedback',authError(err),true);console.error(err)}finally{btn.disabled=false}}
+let mfaBusy=false;
+async function requireMfa(){
+ const {data,error}=await state.db.auth.mfa.getAuthenticatorAssuranceLevel();if(error)throw error;
+ if(data.currentLevel==='aal2')return true;
+ hide('#app');show('#login');hide('#login-form');hide('#recovery-form');hide('#request-reset-form');show('#mfa-form');
+ const {data:factors,error:fe}=await state.db.auth.mfa.listFactors();if(fe)throw fe;
+ let factor=factors.totp.find(f=>f.status==='verified');
+ if(!factor){const {data:en,error:ee}=await state.db.auth.mfa.enroll({factorType:'totp',friendlyName:'PortfolioManager '+Date.now()});if(ee)throw ee;factor=en;const img=$('#mfa-qr');img.src=en.totp.qr_code;show('#mfa-qr');$('#mfa-secret').textContent=en.totp.secret;}
+ else{hide('#mfa-qr');$('#mfa-secret').textContent='';}
+ $('#mfa-form').onsubmit=async e=>{e.preventDefault();if(mfaBusy)return;mfaBusy=true;try{const {error}=await state.db.auth.mfa.challengeAndVerify({factorId:factor.id,code:$('#mfa-code').value.trim()});if(error)throw error;$('#mfa-code').value='';$('#mfa-secret').textContent='';$('#mfa-qr').removeAttribute('src');hide('#mfa-form');const {data:u,error:ue}=await state.db.auth.getUser();if(ue)throw ue;await activateAuthenticatedUser(u.user);}catch(err){feedback('#mfa-feedback',authError(err),true)}finally{mfaBusy=false}};
+ $('#mfa-cancel').onclick=async()=>{await state.db.auth.signOut();hide('#mfa-form');loginMode(false)};return false;
+}
 let activationInProgress=null;
-async function activateAuthenticatedUser(user){if(!user)return;if(state.user?.id===user.id&&!$('#app').classList.contains('hidden'))return;if(activationInProgress)return activationInProgress;activationInProgress=(async()=>{state.user=user;const emailEl=$('#user-email');if(emailEl)emailEl.textContent=user.email||'';hide('#login');show('#app');const connectionEl=$('#connection');if(connectionEl)connectionEl.textContent='Zentral verbunden';try{await load();subscribe()}catch(e){fail(e)}})();try{await activationInProgress}finally{activationInProgress=null}}
+
+async function activateAuthenticatedUser(user){if(!user)return;if(state.user?.id===user.id&&!$('#app').classList.contains('hidden'))return;if(activationInProgress)return activationInProgress;activationInProgress=(async()=>{if(!await requireMfa())return;hide('#mfa-form');state.user=user;const emailEl=$('#user-email');if(emailEl)emailEl.textContent=user.email||'';hide('#login');show('#app');const connectionEl=$('#connection');if(connectionEl)connectionEl.textContent='Zentral verbunden';try{await load();subscribe()}catch(e){fail(e)}})();try{await activationInProgress}finally{activationInProgress=null}}
 async function setUser(user){return activateAuthenticatedUser(user)}
 async function init(){bind();if(!configured()||!window.supabase?.createClient){show('#setup');hide('#app');hide('#login');if(configured()&&!window.supabase?.createClient)$('#setup p').textContent='Die Supabase-Bibliothek konnte nicht geladen werden. Bitte Internetverbindung oder CDN-Zugriff prüfen.';return}
 state.db=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}});
@@ -739,7 +745,7 @@ state.db.auth.onAuthStateChange((event,session)=>{
  // Magic-Link- und Callback-Anmeldungen werden ebenfalls aktiviert. Die
  // Aktivierung läuft ausserhalb des Auth-Callbacks, damit keine Supabase-
  // Aufrufe innerhalb von onAuthStateChange blockieren.
- if((event==='SIGNED_IN'||event==='INITIAL_SESSION')&&session?.user&&!recovering){queueMicrotask(()=>activateAuthenticatedUser(session.user).catch(fail))}
+ if((event==='SIGNED_IN'||event==='INITIAL_SESSION')&&session?.user&&!recovering){setTimeout(()=>activateAuthenticatedUser(session.user).catch(err=>{loginMode(false);feedback('#login-feedback',authError(err),true)}),0)}
 });
 if(recovering){loginMode(true);return}
 try{
