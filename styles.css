@@ -617,3 +617,8 @@ main{max-width:none;padding:22px 24px 44px}
 .shell.sidebar-collapsed>.sidebar,.sidebar[hidden]{display:none!important}
 .shell.sidebar-collapsed>.content{width:100%;min-width:0}
 #sidebar-toggle{white-space:nowrap}
+
+/* 4.5: separate resource assignment lanes */
+#view-gantt .gantt-compact .gantt-slim{height:calc(var(--assignment-lanes,1) * 20px)}
+#view-gantt .gantt-compact .gantt-slim .gantt-range.gantt-team{top:calc(2px + var(--assignment-lane,0) * 20px)}
+.load-assignment-label{font-size:10px;line-height:1.2}
