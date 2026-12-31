@@ -607,7 +607,7 @@ function renderGantt(){
  }
  }
  $('#gantt-chart').innerHTML=count?html+'</div>':`<div class="empty">Keine passenden Projekte/Aufgaben in der Auswahl.</div>`;
- $('#gantt-summary').textContent=`${rowList.length} Projekte/Aufgaben · ${teamCount} Ressourcenzeilen angezeigt`;
+
 }
 function field(label,name,type='text',value='',opts={}){const req=opts.required?'required':'';const wide=opts.wide?'wide':'';const step=opts.step?`step="${opts.step}"`:'';const min=opts.min!==undefined?`min="${opts.min}"`:'';const max=opts.max!==undefined?`max="${opts.max}"`:'';const readonly=opts.readonly?'readonly aria-readonly="true"':'';return `<label class="${wide}">${esc(label)}${type==='textarea'?`<textarea name="${name}" rows="${opts.rows||2}" ${req}>${esc(value)}</textarea>`:`<input type="${type}" name="${name}" value="${xattr(value)}" ${req} ${step} ${min} ${max} ${readonly}>`}</label>`}
 function select(label,name,choices,value,wide=false){return `<label class="${wide?'wide':''}">${esc(label)}<select name="${name}" required>${choices.map(([v,t])=>`<option value="${xattr(v)}" ${v===value?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`}
@@ -795,3 +795,16 @@ try{
 }
 init().catch(err=>{fail(err);if(!state.user)loginMode(false)});
 })();
+
+// 4.4: navigation visibility is local to the current page session.
+{
+ const toggle = document.getElementById('sidebar-toggle');
+ const shell = document.querySelector('.shell');
+ const sidebar = document.getElementById('portfolio-sidebar');
+ toggle.addEventListener('click', () => {
+   const collapsed = shell.classList.toggle('sidebar-collapsed');
+   sidebar.hidden = collapsed;
+   toggle.setAttribute('aria-expanded', String(!collapsed));
+   toggle.textContent = collapsed ? 'Menü einblenden' : 'Menü ausblenden';
+ });
+}
